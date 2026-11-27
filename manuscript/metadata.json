@@ -1,0 +1,15 @@
+{
+  "id": "mccormack-zelinsky-2023-question-38",
+  "revision": 2,
+  "problem_ids": ["mccormack-zelinsky-2023-question-38"],
+  "topic": "Strongly pseudoperfect families with fixed odd part",
+  "title": "McCormack and Zelinsky's Question 38 and a carry graph for strongly pseudoperfect families",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We answer McCormack and Zelinsky's Question 38 (arXiv:2312.11661v4, p. 17) affirmatively: symmetric binary layers show that 60 times 2^j is strongly pseudoperfect for every integer j >= 0, with both endpoint divisors present. More generally, for each fixed positive odd part m, the exponents a for which m times 2^a is strongly pseudoperfect form an effectively ultimately periodic set. This also holds if both endpoint divisors are required. A finite carry graph gives both classifications for m=9: precisely a=2 or a>=6.",
+  "summary": "The linked Lean declaration proves strong pseudoperfection of 60 times 2^j for all natural j. Endpoint membership, the least exponent for odd part 15, and the general carry-graph theorem have written proofs. The classification for odd part 9 also uses a finite calculation of graph frontiers through depth 14.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/eaf0389aea9af0c4a38ddaaa55e726ca120e42a1/D5/S3/Arith/Abundancy/McCormackZelinskyQuestion38.lean"
+}

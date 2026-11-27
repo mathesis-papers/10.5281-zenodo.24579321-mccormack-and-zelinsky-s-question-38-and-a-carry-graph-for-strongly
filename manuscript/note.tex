@@ -1,0 +1,247 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={McCormack and Zelinsky's Question 38 and a carry graph for strongly pseudoperfect families},
+  pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Strongly pseudoperfect numbers; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{McCormack and Zelinsky's Question~38 and a carry graph for strongly pseudoperfect families}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore\\[0.5em]
+Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+We answer McCormack and Zelinsky's Question~38 (arXiv:2312.11661v4,
+p.~17) affirmatively: symmetric binary layers show that $60\cdot 2^j$
+is strongly pseudoperfect for every integer $j\ge 0$, with both endpoint
+divisors present. More generally, for each fixed positive odd part $m$,
+the exponents $a$ for which $m2^a$ is strongly pseudoperfect form an
+effectively ultimately periodic set. This also holds if both endpoint
+divisors are required. A finite carry graph gives both classifications
+for $m=9$: precisely $a=2$ or $a\ge6$.
+\end{abstract}
+
+\section{The question}
+A positive integer $N$ is \emph{strongly pseudoperfect} if some set of
+its positive divisors is invariant under $x\mapsto N/x$ and has sum $2N$.
+If the set can be chosen to contain $1$ and $N$, we call $N$
+\emph{extremely strongly pseudoperfect} \cite[p.~18]{mcz}.
+McCormack and Zelinsky list the first nine members of the family
+$60\cdot 2^j$ and ask whether the property persists
+\cite[Question~38, p.~17]{mcz}. Wang and Zelinsky give constructions
+using powers of a strongly pseudoperfect number with a witness containing
+that number, and an odd part that depends on the exponent
+\cite[Theorems~5 and~9]{wz}. The construction below instead holds the odd
+part fixed at $15$ and varies only the binary layers. The same
+coordinates yield a finite test for all exponents with any fixed odd part.
+% Explain the question, answer, significance and relation to previous work.
+% Cite a posed problem or borrowed result at its exact source location,
+% for example \cite[Theorem~1.2]{source}. Introduce notation as it is needed.
+
+\section{Divisor construction}
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
+
+\begin{theorem}\label{thm:main}
+For every integer $j\ge 0$, the number $60\cdot 2^j$ is extremely strongly
+pseudoperfect. In the family $15\cdot 2^a$, $a=2$ is the least strongly
+pseudoperfect exponent.
+\end{theorem}
+
+\begin{proof}
+Write $N=15\cdot 2^a$ with $a=j+2$. Every divisor of $N$ has a unique
+form $2^i d$ with $0\le i\le a$ and $d\in\{1,3,5,15\}$: $i$ is its
+valuation at $2$, and $d$ is its odd part. In these coordinates the
+complement map sends $(i,d)$ to $(a-i,15/d)$.
+
+For $a\ge 5$, select the following divisors. Each row is invariant under
+complementation, and the rows are disjoint.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Binary exponent $i$ & Selected odd parts $d$ & Sum of odd parts \\
+\midrule
+$0,a$ & $1,15$ & $16$ \\
+$1,a-1$ & $1,3,5,15$ & $24$ \\
+$2,a-2$ & none & $0$ \\
+$3\le i\le a-3$ & $3,5$ & $8$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row is empty when $a=5$. For all $a\ge 5$ its exponents have
+geometric sum $\sum_{i=3}^{a-3}2^i=2^{a-2}-8$, including the empty case.
+Thus the sum of the selected divisors is
+\[
+16(1+2^a)+24(2+2^{a-1})+8(2^{a-2}-8)=30\cdot 2^a=2N.
+\]
+
+For $a=2,3,4$, take every divisor except those in the indicated pairs.
+The total divisor sum is $24(2^{a+1}-1)$ by the same divisor coordinates.
+The pairs in each row are disjoint, each pair has product $N$, and the
+omitted sum is exactly the difference between the total divisor sum and $2N$.
+\begin{center}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+$N$ & Total & Omitted pairs & Omitted sum \\
+\midrule
+$60$ & $168$ & $(2,30),(6,10)$ & $48$ \\
+$120$ & $360$ & $(3,40),(5,24),(6,20),(10,12)$ & $120$ \\
+$240$ & $744$ & $(2,120),(4,60),(6,40),(12,20)$ & $264$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Deleting entire pairs preserves complementation. In every case, $1$ and
+$N$ are selected. For $a=0,1$ the full divisor sums are $24$ and $72$.
+The first is less than $2N=30$. For $a=1$, a witness would omit
+complementary pairs with total $12$, but the four pair sums are
+$31,17,13,11$, none of which is $12$, and any two sum to more than $12$.
+\end{proof}
+
+\section{A carry graph for fixed odd part}
+
+\begin{theorem}\label{thm:carry}
+For each positive odd integer $m$, the sets
+\begin{gather*}
+\{a\in\mathbb{Z}_{\ge0}:m2^a\text{ is strongly pseudoperfect}\},\\
+\{a\in\mathbb{Z}_{\ge0}:m2^a\text{ is extremely strongly pseudoperfect}\}
+\end{gather*}
+are ultimately periodic. For each set, an initial segment and a period
+can be computed from the divisors of $m$.
+\end{theorem}
+
+\begin{proof}
+Write $D$ for the set of divisors of $m$, $B=\sum_{d\in D}d$, and
+$s(S)=\sum_{d\in S}d$ for $S\subseteq D$. Let $S^*=\{m/d:d\in S\}$.
+A divisor set for $m2^a$ is determined by the subsets $S_i$ at levels
+$0\le i\le a$; it is closed under complementation exactly when
+$S_{a-i}=S_i^*$. Its sum is $m2^{a+1}$ exactly when there are integer
+carries $c_0,\ldots,c_{a+1}$ with
+\[
+c_0=0,\qquad 2c_{i+1}=c_i+s(S_i)\ (0\le i\le a),\qquad c_{a+1}=m.
+\]
+Indeed, for each $i$, the sum of levels strictly below $i$ is divisible
+by $2^i$ if the total is $m2^{a+1}$. Dividing that partial sum by $2^i$
+gives $c_i$. In the converse direction, multiplying the recurrence by
+$2^i$ and summing telescopes to the desired total. The recurrence gives
+$0\le c_i\le B$ by induction.
+
+Read layers from the outside in, starting with the pair of carries
+$(0,m)$. Assign $S$ on the left and $S^*$ on the right. The next pair is
+\[
+(x,y)\longmapsto\bigl((x+s(S))/2,\ 2y-s(S^*)\bigr).
+\]
+Keep the transition exactly when both coordinates are integers in
+$[0,B]$. Let $F_r$ be the reachable pairs after $r$ such transitions.
+If $a=2r-1$ with $r\ge1$, the two carries meet, so feasibility is
+equivalent to some $(x,y)\in F_r$ having $x=y$. If $a=2r$, the test is
+whether some $(x,y)\in F_r$ and $S=S^*$ satisfy $x+s(S)=2y$.
+These tests splice the two carry sequences, so they are sufficient as
+well as necessary. For the extreme property, require $1\in S$ on the
+first transition, or at the middle-level test if $a=0$.
+
+For $r\ge1$, each next frontier is the image of the current frontier
+under the same transition rule. There are finitely many subsets of the
+finite vertex set $\{0,\dots,B\}^2$, so one frontier must repeat.
+All later frontiers repeat at the same interval. The two feasibility
+tests therefore give periodicity in $a$ beyond the resulting finite
+prefix. Iterating to the first repetition computes a prefix and period.
+\end{proof}
+
+\begin{corollary}\label{cor:nine}
+For integers $a\ge0$, $9\cdot 2^a$ is strongly pseudoperfect exactly when
+$a=2$ or $a\ge6$. Every positive case is extremely strongly pseudoperfect.
+\end{corollary}
+
+\begin{proof}
+Use $D=\{1,3,9\}$, $B=13$, and $s(S)\in\{0,3,10,13\}$ for a
+complement-invariant middle subset. Applying the two tests in the proof
+of Theorem~\ref{thm:carry} gives the following finite calculation, with
+and without the endpoint restriction:
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$r$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5,\ldots,13$ \\
+\midrule
+Even exponent $2r$ passes & no & yes & no & yes & yes & yes \\
+Odd exponent $2r-1$ passes & -- & no & no & no & yes & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+In both calculations $F_{14}=F_{13}$ (166 pairs); equality is tested
+on the sets of pairs, not merely on their sizes. To reproduce these
+finite checks, start at $(0,9)$, use all eight subsets of $D$ at every
+transition (four on the first transition for the extreme property),
+and apply the two tests before each update. The accompanying
+\texttt{verify.py} implements this calculation. The equality of
+successive frontiers proves the all-exponent conclusion.
+\end{proof}
+
+In particular the even exponents $a\ge6$ in Corollary~\ref{cor:nine}
+give infinitely many extremely strongly pseudoperfect squares with odd
+part $9$. This recovers the affirmative answer to Question~41
+\cite[p.~18]{mcz} in a specified family. Wang and Zelinsky already imply
+infinitely many such squares by Theorem~5 and Corollary~7
+\cite[pp.~5--6]{wz}: the endpoint-containing witness for $11025=105^2$
+yields all positive powers of $11025$. The fixed-odd-part classification above does not
+answer the unrestricted Question~39.
+
+\paragraph{Proof coverage.}
+The declaration \texttt{result} in the pinned
+\href{https://github.com/the-omega-institute/trureturing/blob/eaf0389aea9af0c4a38ddaaa55e726ca120e42a1/D5/S3/Arith/Abundancy/McCormackZelinskyQuestion38.lean}{Lean source}
+proves strong pseudoperfection of $60\cdot2^j$ for every natural $j$.
+The endpoint condition, the least exponent and the carry-graph theorem
+are established by the written proofs; Corollary~\ref{cor:nine} uses the
+specified finite graph calculation as well.
+
+% Optional supporting material:
+% - Give the scope of Lean verification or finite computations where relevant,
+%   with a pinned .lean link or the exact finite domain and method.
+% - Use a comparison/coverage table only when it helps explain several results.
+% - Add acknowledgements, consequences or open questions when they add content.
+% - Use \appendix for lengthy supporting proofs that the main text references.
+
+\begin{thebibliography}{9}
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{mcz} T. McCormack and J. Zelinsky,
+\emph{Weighted versions of the arithmetic-mean-geometric mean inequality
+and Zaremba's function}, \href{https://arxiv.org/abs/2312.11661v4}{arXiv:2312.11661v4} (2026).
+\bibitem{wz} A. Wang and J. Zelinsky,
+\emph{Strongly pseudoperfect numbers}, \href{https://arxiv.org/abs/2609.36068v3}{arXiv:2609.36068v3} (2026).
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

@@ -1,0 +1,8 @@
+N=60: 8 divisors, sum=120
+N=120: 8 divisors, sum=240
+N=240: 12 divisors, sum=480
+198 witness sets for N = 15 * 2^a, 2 <= a <= 199, satisfy all five checks.
+For m=9 both carry frontiers stabilize at depth 13 (166 pairs).
+For m=9 both properties hold exactly at a=2 and a>=6.
+Independent orbit subset sums agree for both properties at 0 <= a <= 12.
+For m=15 the orbit subset sums exclude a=0,1.
