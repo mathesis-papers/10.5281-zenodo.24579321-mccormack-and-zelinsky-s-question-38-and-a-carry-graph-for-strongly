@@ -28,9 +28,9 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": null,
+    "concept_doi": "10.5281/zenodo.24579321",
     "current_version": 2,
-    "doi": null,
+    "doi": "10.5281/zenodo.24579322",
     "lean_source": {
       "revision": "eaf0389aea9af0c4a38ddaaa55e726ca120e42a1",
       "url": "https://github.com/the-omega-institute/trureturing/blob/eaf0389aea9af0c4a38ddaaa55e726ca120e42a1/D5/S3/Arith/Abundancy/McCormackZelinskyQuestion38.lean"

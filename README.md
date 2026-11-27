@@ -5,13 +5,15 @@
 We answer McCormack and Zelinsky's Question 38 (arXiv:2312.11661v4, p. 17) affirmatively: symmetric binary layers show that 60 times 2^j is strongly pseudoperfect for every integer j >= 0, with both endpoint divisors present. More generally, for each fixed positive odd part m, the exponents a for which m times 2^a is strongly pseudoperfect form an effectively ultimately periodic set. This also holds if both endpoint divisors are required. A finite carry graph gives both classifications for m=9: precisely a=2 or a>=6.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24579322](https://doi.org/10.5281/zenodo.24579322)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24579321](https://doi.org/10.5281/zenodo.24579321)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [mccormack-zelinsky-2023-question-38](https://mathesis-omega-research.apps.chrono-ai.fun/papers/mccormack-zelinsky-2023-question-38?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). McCormack and Zelinsky's Question 38 and a carry graph for strongly pseudoperfect families. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/mccormack-zelinsky-2023-question-38?version=2
+Haobo Ma, Wenlin Zhang (2026). McCormack and Zelinsky's Question 38 and a carry graph for strongly pseudoperfect families. Mathesis, version 2. https://doi.org/10.5281/zenodo.24579322
 
 ## Statement progress
 
