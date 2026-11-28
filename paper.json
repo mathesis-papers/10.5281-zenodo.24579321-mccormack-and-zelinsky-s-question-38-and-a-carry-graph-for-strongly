@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24579321",
     "current_version": 2,
     "doi": "10.5281/zenodo.24579322",
+    "kind": "note",
     "lean_source": {
       "revision": "eaf0389aea9af0c4a38ddaaa55e726ca120e42a1",
       "url": "https://github.com/the-omega-institute/trureturing/blob/eaf0389aea9af0c4a38ddaaa55e726ca120e42a1/D5/S3/Arith/Abundancy/McCormackZelinskyQuestion38.lean"
@@ -55,10 +56,12 @@
     "title": "McCormack and Zelinsky's Question 38 and a carry graph for strongly pseudoperfect families",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-27T09:32:53.495811278Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "mccormack-zelinsky-2023-question-38"
