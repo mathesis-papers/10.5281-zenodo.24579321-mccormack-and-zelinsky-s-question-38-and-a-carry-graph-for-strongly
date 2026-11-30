@@ -1,0 +1,422 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\section{The question}\nA positive integer $N$ is \\emph{strongly pseudoperfect} if some set of\nits positive divisors is invariant under $x\\mapsto N/x$ and has sum $2N$.\nIf the set can be chosen to contain $1$ and $N$, we call $N$\n\\emph{extremely strongly pseudoperfect} \\cite[p.~18]{mcz}.\nMcCormack and Zelinsky list the first nine members of the family\n$60\\cdot 2^j$ and ask whether the property persists\n\\cite[Question~38, p.~17]{mcz}. Wang and Zelinsky give constructions",
+      "id": "ordinary-strong-pseudoperfection",
+      "lean_fragment": "∃ s ∈ n.divisors.powerset,\n    (∀ d ∈ n.divisors, d ∈ s ↔ n / d ∈ s) ∧\n    ∑ d ∈ s, d = 2 * n",
+      "source": "note.tex"
+    },
+    {
+      "excerpt": "For $a=0,1$ the full divisor sums are $24$ and $72$.\nThe first is less than $2N=30$.",
+      "id": "exclusion-15",
+      "lean_fragment": "¬ complementaryDivisorWitness 15",
+      "source": "note.tex"
+    },
+    {
+      "excerpt": "For $a=1$, a witness would omit\ncomplementary pairs with total $12$, but the four pair sums are\n$31,17,13,11$, none of which is $12$, and any two sum to more than $12$.",
+      "id": "exclusion-30",
+      "lean_fragment": "¬ complementaryDivisorWitness 30",
+      "source": "note.tex"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "host:thread:01a1422f-3b77-7ce0-852a-f47535527091:operation:/root/paper_positive_source",
+  "provenance": {
+    "historical_proof_author": {
+      "authored_at": "2026-11-28T22:33:59Z",
+      "git_author": "AlyciaBHZ",
+      "github_id": 50111876,
+      "login": "AlyciaBHZ",
+      "original_pr": "https://github.com/mathesis-papers/contribute/pull/10",
+      "original_revision": "55905d6478f771ff9285819c0cabc6e7cee29863"
+    },
+    "legacy_alias": {
+      "id": "request-737",
+      "issue_body_sha256": "c1b74738386f07ade5d5dd23e1256c0deb1de4185aef77a4ca53725aa783e577",
+      "issue_url": "https://github.com/the-omega-institute/trureturing-requests/issues/737",
+      "number": 737,
+      "registered_source_digest": "8a9673409d3a5701aef521f028d342e9b5c8ec180cdedcafe6f01d454f09205e",
+      "repository": "the-omega-institute/trureturing-requests"
+    },
+    "legacy_preparation_and_review": {
+      "legacy_review": {
+        "current_registry_review": {
+          "conclusion": "The conjunction rules out such a divisor set for 15 and separately for 30. It does not merely test one selected subset or prove failure of the stronger endpoint-containing property.",
+          "correspondence": "Compared with canonical request #737 and the strongly pseudoperfect definition and Question 38 in McCormack and Zelinsky, arXiv:2312.11661v4, pp. 17–18. The source explicitly distinguishes the ordinary property from the stronger property requiring n in the set. Inspected the versioned HTML definition and question. The registered request supplies the finite exclusions, rather than a theorem asserted in that source. Independent finite enumeration inspected all 16 subsets of the divisors of 15 and all 256 subsets of the divisors of 30, with no witness. A scoped read of the available StrongPseudoperfectDensity and StrongPseudoperfectEulerDensity Lean modules found the general definition and density results, without either explicit finite exclusion. Boundary and non-vacuity audit: the full divisor sum for 15 is 24<30. For 30, the four complement-pair sums are 31,17,13,11, totaling 72; a sum-60 witness would require omitted pairs totaling 12, which is impossible. The empty subset sums to zero, not 2n. Both endpoint-free exclusions were independently checked and already have a kernel/NanoDa-accepted proof.",
+          "definitions": "For each fixed positive natural n, n.divisors is Mathlib’s finset of its positive divisors. Membership in its powerset expresses an arbitrary set of distinct such divisors. The biconditional for every divisor expresses invariance under complementation, and the finite sum is over the selected set. The source definitions are on pp. 5 and 15; pp. 17–18 give Question 38 and the stronger endpoint-containing variant. The reusable helper is interpreted on positive n. At n=0, Mathlib defines n.divisors as empty, so this helper alone is true via the empty set; it is not a general positive-integer predicate at zero.",
+          "hypotheses": "There are no additional hypotheses. The two natural numbers are fixed as 15 and 30, so positivity is automatic. The empty set is permitted by the definition but cannot have sum 2n. Neither 1 nor n is required to belong to the set. Both fixed inputs are positive and nonzero, so the zero convention cannot make either exclusion vacuous. No witness-existence, endpoint-membership or extra pseudoperfectness premise is assumed.",
+          "reviewer": "Mathesis",
+          "scope": "Formalize only the two sharp-start exclusions in shared request #737. This does not prove the positive 60·2^j family or classify all strongly pseudoperfect numbers. Preserve Tim McCormack and Joshua Zelinsky’s credit for the source definition and question, and Mathlib’s authorship for the finite-set and divisor foundations.",
+          "source_statement": "Neither $15$ nor $30$ has a set of distinct positive divisors invariant under $d\\mapsto n/d$ whose sum is $2n$. Both exclusions are required, without an endpoint-membership assumption."
+        },
+        "current_registry_revision": "f43ebcba8f81ff0cae39f2abfff9842e8dd3feda",
+        "evidence": "The statement registration PR exposes the preparer and has zero published review records. The registry supplies an organizational review label.",
+        "named_independent_human_reviewer": null,
+        "original_registry_review": {
+          "conclusion": "The conjunction rules out such a divisor set for 15 and separately for 30. It does not merely test one selected subset or prove failure of the stronger endpoint-containing property.",
+          "correspondence": "Compared with canonical request #737 and the strongly pseudoperfect definition and Question 38 in McCormack and Zelinsky, arXiv:2312.11661v4, pp. 17–18. The source explicitly distinguishes the ordinary property from the stronger property requiring n in the set. Inspected the versioned HTML definition and question. The registered request supplies the finite exclusions, rather than a theorem asserted in that source. Independent finite enumeration inspected all 16 subsets of the divisors of 15 and all 256 subsets of the divisors of 30, with no witness. A scoped read of the available StrongPseudoperfectDensity and StrongPseudoperfectEulerDensity Lean modules found the general definition and density results, without either explicit finite exclusion.",
+          "definitions": "For each fixed positive natural n, n.divisors is Mathlib’s finset of its positive divisors. Membership in its powerset expresses an arbitrary set of distinct such divisors. The biconditional for every divisor expresses invariance under complementation, and the finite sum is over the selected set.",
+          "hypotheses": "There are no additional hypotheses. The two natural numbers are fixed as 15 and 30, so positivity is automatic. The empty set is permitted by the definition but cannot have sum 2n. Neither 1 nor n is required to belong to the set.",
+          "reviewer": "Mathesis",
+          "scope": "Formalize only the two sharp-start exclusions in shared request #737. This does not prove the positive 60·2^j family or classify all strongly pseudoperfect numbers. Preserve Tim McCormack and Joshua Zelinsky’s credit for the source definition and question, and Mathlib’s authorship for the finite-set and divisor foundations.",
+          "source_statement": "Neither $15$ nor $30$ has a set of distinct positive divisors invariant under $d\\mapsto n/d$ whose sum is $2n$. Both exclusions are required, without an endpoint-membership assumption."
+        },
+        "registry_label_as_recorded": "Mathesis"
+      },
+      "legacy_statement_preparer": {
+        "github_id": 50111876,
+        "login": "AlyciaBHZ",
+        "merged_at": "2026-11-28T22:01:18Z",
+        "original_change_revision": "18f40a1cee993eeb1edcf47ba9b6bc56ff54246b",
+        "pr_url": "https://github.com/mathesis-papers/contribute/pull/8"
+      }
+    },
+    "legacy_target": {
+      "git_blob_sha1": "34e619912f370e383c27cbf76df6aad95a4f22a9",
+      "git_url": "https://github.com/mathesis-papers/contribute/blob/5db6db78bbbd5d5f180a1bf321d8fcf13ce74062/targets/request-737/Target.lean",
+      "original_trusted_base_revision": "5db6db78bbbd5d5f180a1bf321d8fcf13ce74062",
+      "sha256": "9fb6cfd2d7a1f940fa84df361bebb6bb39e05587845a255a99d66f71afea3a72",
+      "source_url": "https://arxiv.org/html/2312.11661v4"
+    },
+    "operation_kind": "Actual host paper-source binding operation, identified by its thread and agent path",
+    "original_proof": {
+      "comparison": {
+        "backend": "lean-lake-comparator.v1",
+        "lean_kernel": true,
+        "nanoda": true,
+        "permitted_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "report_digest": "47ab587ae05c10be7ed25a7981ba8270ad082d48ccb182e501c6d3d2c2e32a73",
+        "sandboxed": true,
+        "solution_digest": "28fc1b7a5565a7617d601ee365e7b723b8fa402d31af274528c728037e23c04e",
+        "target_digest": "9fb6cfd2d7a1f940fa84df361bebb6bb39e05587845a255a99d66f71afea3a72",
+        "toolchain": "leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      "environment": {
+        "environment_files": {
+          "lake-manifest.json": {
+            "bytes": 3561,
+            "raw_url": "https://raw.githubusercontent.com/mathesis-papers/contribute/5db6db78bbbd5d5f180a1bf321d8fcf13ce74062/environment/lake-manifest.json",
+            "sha256": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+            "source_path": "environment/lake-manifest.json"
+          },
+          "lakefile.toml": {
+            "bytes": 195,
+            "raw_url": "https://raw.githubusercontent.com/mathesis-papers/contribute/5db6db78bbbd5d5f180a1bf321d8fcf13ce74062/environment/lakefile.toml",
+            "sha256": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+            "source_path": "environment/lakefile.toml"
+          },
+          "lean-toolchain": {
+            "bytes": 25,
+            "raw_url": "https://raw.githubusercontent.com/mathesis-papers/contribute/5db6db78bbbd5d5f180a1bf321d8fcf13ce74062/environment/lean-toolchain",
+            "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+            "source_path": "environment/lean-toolchain"
+          }
+        },
+        "lock_packages": [
+          {
+            "name": "Cli",
+            "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+            "url": "https://github.com/leanprover/lean4-cli"
+          },
+          {
+            "name": "LeanSearchClient",
+            "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+            "url": "https://github.com/leanprover-community/LeanSearchClient"
+          },
+          {
+            "name": "Qq",
+            "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+            "url": "https://github.com/leanprover-community/quote4"
+          },
+          {
+            "name": "aesop",
+            "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+            "url": "https://github.com/leanprover-community/aesop"
+          },
+          {
+            "name": "batteries",
+            "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+            "url": "https://github.com/leanprover-community/batteries"
+          },
+          {
+            "name": "importGraph",
+            "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+            "url": "https://github.com/leanprover-community/import-graph"
+          },
+          {
+            "name": "mathlib",
+            "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+            "url": "https://github.com/leanprover-community/mathlib4.git"
+          },
+          {
+            "name": "plausible",
+            "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+            "url": "https://github.com/leanprover-community/plausible"
+          },
+          {
+            "name": "proofwidgets",
+            "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+            "url": "https://github.com/leanprover-community/ProofWidgets4"
+          }
+        ],
+        "pins": {
+          "lean_toolchain": "leanprover/lean4:v4.35.0",
+          "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+        },
+        "trureturing_required": false
+      },
+      "identity": {
+        "base": "5db6db78bbbd5d5f180a1bf321d8fcf13ce74062",
+        "contributor": "AlyciaBHZ",
+        "contributor_id": 50111876,
+        "harness_revision": "384f9bc058062e5158c5972a5d74e2601342054b",
+        "head": "55905d6478f771ff9285819c0cabc6e7cee29863",
+        "pull_request": 10,
+        "repository": "mathesis-papers/contribute"
+      },
+      "input_digest": "3314eeae716ba885ff091af2d17b7429efd059ff3f9bddaaf813ef45f60ee9b8",
+      "original_artifact": {
+        "bytes": 2892,
+        "expires_at": "2027-02-26T22:34:06Z",
+        "members": {
+          "kernel.log": "proof-output/kernel.log",
+          "plan.json": "plan.json",
+          "receipt.json": "proof-output/receipt.json"
+        },
+        "original_download_url": "https://api.github.com/repos/mathesis-papers/contribute/actions/artifacts/15284342708/zip",
+        "relative_path": "originals/contribution-10-1.zip",
+        "sha256": "39ed440799039823ec6e257dca44497086e121347bdf463d4aa31af0cd5c66f1"
+      },
+      "receipt": {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked_at": "2026-11-28T22:40:47.368248764Z",
+        "duration": 53622,
+        "reason": "Lean checked the imported target and standard axioms",
+        "solution_digest": "28fc1b7a5565a7617d601ee365e7b723b8fa402d31af274528c728037e23c04e",
+        "target_digest": "9fb6cfd2d7a1f940fa84df361bebb6bb39e05587845a255a99d66f71afea3a72",
+        "toolchain": "leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "verdict": "proved"
+      },
+      "release": {
+        "assets": {
+          "kernel.log": {
+            "bytes": 2015,
+            "github_asset_id": 806248877,
+            "original_ci_zip_member": "proof-output/kernel.log",
+            "sha256": "47ab587ae05c10be7ed25a7981ba8270ad082d48ccb182e501c6d3d2c2e32a73",
+            "url": "https://github.com/mathesis-papers/contribute/releases/download/proof-pr-10-55905d6478f771ff9285819c0cabc6e7cee29863/kernel.log"
+          },
+          "plan.json": {
+            "bytes": 2217,
+            "github_asset_id": 806248883,
+            "original_ci_zip_member": "plan.json",
+            "sha256": "ca17b281bbdd150249f77b91f31c5079732fb4955db623b9e90b019eccca1a5c",
+            "url": "https://github.com/mathesis-papers/contribute/releases/download/proof-pr-10-55905d6478f771ff9285819c0cabc6e7cee29863/plan.json"
+          },
+          "receipt.json": {
+            "bytes": 1655,
+            "github_asset_id": 806248885,
+            "original_ci_zip_member": "proof-output/receipt.json",
+            "sha256": "77124178f03677bbffeb7b0693214dead22c72ddf0ba2f2d22267971b785e913",
+            "url": "https://github.com/mathesis-papers/contribute/releases/download/proof-pr-10-55905d6478f771ff9285819c0cabc6e7cee29863/receipt.json"
+          },
+          "record.json": {
+            "bytes": 2071,
+            "github_asset_id": 806248880,
+            "original_ci_zip_member": null,
+            "sha256": "7b7b78ae4024f66a7f03b40a8ffa45dbb8b3f89d47949d201f050de79f88f865",
+            "url": "https://github.com/mathesis-papers/contribute/releases/download/proof-pr-10-55905d6478f771ff9285819c0cabc6e7cee29863/record.json"
+          }
+        },
+        "id": 461910886,
+        "published_at": "2026-11-28T22:41:59Z",
+        "tag": "proof-pr-10-55905d6478f771ff9285819c0cabc6e7cee29863",
+        "tag_commit": "6b9529144d0154b86887f083982549e0a1e4065d",
+        "url": "https://github.com/mathesis-papers/contribute/releases/tag/proof-pr-10-55905d6478f771ff9285819c0cabc6e7cee29863"
+      },
+      "run": {
+        "actions_artifact_id": 15284342708,
+        "actions_artifact_sha256": "39ed440799039823ec6e257dca44497086e121347bdf463d4aa31af0cd5c66f1",
+        "conclusion": "success",
+        "created_at": "2026-11-28T22:34:05Z",
+        "event": "pull_request_target",
+        "head_sha": "55905d6478f771ff9285819c0cabc6e7cee29863",
+        "html_url": "https://github.com/mathesis-papers/contribute/actions/runs/46197300385",
+        "id": 46197300385,
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-11-28T22:41:08Z",
+        "workflow_id": 433931581
+      },
+      "solution": {
+        "bytes": 233,
+        "declaration": "wishpool_solution",
+        "git_blob_sha1": "65a07ac7d7aa6e9aa21b479081223ec894ee236d",
+        "git_url": "https://github.com/mathesis-papers/contribute/blob/55905d6478f771ff9285819c0cabc6e7cee29863/proofs/request-737/Solution.lean",
+        "merged_revision": "6b9529144d0154b86887f083982549e0a1e4065d",
+        "original_revision": "55905d6478f771ff9285819c0cabc6e7cee29863",
+        "path": "proofs/request-737/Solution.lean",
+        "sha256": "28fc1b7a5565a7617d601ee365e7b723b8fa402d31af274528c728037e23c04e"
+      },
+      "trusted_harness": {
+        "bytes": 11575,
+        "repository": "the-omega-institute/mathesis",
+        "revision": "384f9bc058062e5158c5972a5d74e2601342054b",
+        "sha256": "6b38c790006cbe60cbec328845154ef7274dcb5bccb0fd4bb1ff320b3887b18d",
+        "source_url": "https://github.com/the-omega-institute/mathesis/tree/384f9bc058062e5158c5972a5d74e2601342054b/sdk/proof-harness",
+        "workflow_path": ".github/workflows/proof.yml",
+        "workflow_trusted_base": "5db6db78bbbd5d5f180a1bf321d8fcf13ce74062",
+        "workflow_url": "https://github.com/mathesis-papers/contribute/blob/5db6db78bbbd5d5f180a1bf321d8fcf13ce74062/.github/workflows/proof.yml"
+      }
+    },
+    "published_paper": {
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "concept_doi": "10.5281/zenodo.24579321",
+      "license": "CC-BY-4.0",
+      "manuscript": {
+        "archive_member": "note.tex",
+        "bytes": 11676,
+        "git_path": "versions/v2/manuscript/note.tex",
+        "git_url": "https://github.com/mathesis-papers/mccormack-zelinsky-2023-question-38/blob/c3b4b07ecd0106382e153d51e913e87f2b2d9adf/versions/v2/manuscript/note.tex",
+        "lines": 247,
+        "sha256": "26d7e38ac826aba8771c66b7c38cb28ead27c23152a3a3f5068afab8284c6727"
+      },
+      "paper_version": 2,
+      "source_zip": {
+        "bytes": 8765,
+        "git_path": "versions/v2/source.archive",
+        "git_url": "https://github.com/mathesis-papers/mccormack-zelinsky-2023-question-38/blob/c3b4b07ecd0106382e153d51e913e87f2b2d9adf/versions/v2/source.archive",
+        "mathesis_url": "https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers/mccormack-zelinsky-2023-question-38/files/source?version=2",
+        "members": {
+          "README.md": {
+            "bytes": 1116,
+            "sha256": "9053db0598ae4730a7ef2770be0f40180eb6c62258ce45da09ae8f21137b5ae9"
+          },
+          "metadata.json": {
+            "bytes": 1563,
+            "sha256": "d592af3d1554de5d2f96b5f89a3d5ade0f8eab6835f0a7211fad6ee2db5390f1"
+          },
+          "note.tex": {
+            "bytes": 11676,
+            "sha256": "26d7e38ac826aba8771c66b7c38cb28ead27c23152a3a3f5068afab8284c6727"
+          },
+          "verification.txt": {
+            "bytes": 393,
+            "sha256": "56e919be03776bf0916226395bb8c1312ece036a23ce3c4b7595ced65619d8b0"
+          },
+          "verify.py": {
+            "bytes": 4582,
+            "sha256": "ffea9fbc668c4d060986fc4701f7d51b6950f097778766ed62122dedfe6decc4"
+          }
+        },
+        "sha256": "32ea0c35efe6f0aecdccaef83dc0098ac67cdd75877210737a0c2dc2d79d5ce9",
+        "zenodo_md5": "02106ad20dbe7755d4ce059e589fe947",
+        "zenodo_url": "https://zenodo.org/api/records/24579322/files/source-v2.zip/content"
+      },
+      "title": "McCormack and Zelinsky's Question 38 and a carry graph for strongly pseudoperfect families",
+      "version_doi": "10.5281/zenodo.24579322"
+    },
+    "replay_boundary": {
+      "canonical_issue_completion_authority": "the-omega-institute/trureturing-requests",
+      "credit_eligible": false,
+      "historical_attribution": "AlyciaBHZ, GitHub ID 50111876",
+      "legacy_receipt_policy": "Use a replay as a CI exercise. Preserve original publication records, target and solution bytes, contributor attribution, proof-submitted status and canonical issue completion state.",
+      "new_mathematics": false,
+      "observed_legacy_issues_open": [
+        735,
+        737
+      ],
+      "proof_scope": "Only the two sharp-start exclusions from Theorem 1. Its positive family, endpoint-containing witnesses and the note's later periodicity results are outside this fixed target.",
+      "remaining_gap": "The current accepted paper main exposes Pages and its immutable v2 archive. The generated paper-owned proof workflow and an actual PR run against the exact fixed target still need integration evidence. The original run belongs to the legacy contribute repository.",
+      "selected_legacy_target": 737
+    },
+    "source_packet_sha256": "28059decfc1a8cd398ee21bdb519947d463373d73dd5bad2e6698fd3eb877373"
+  },
+  "reading": {
+    "en": {
+      "contribution": "Replay the original six-line accepted proof of the two exclusions under the paper-owned CI. It proves both finite nonexistence claims via the full powersets of the divisor sets. Preserve the original proof and credit, including its earlier accepted receipt.",
+      "credit": "The Mathesis note’s written exclusions are by Haobo Ma and Wenlin Zhang. The definition and motivating question are due to Tim McCormack and Joshua Zelinsky. AlyciaBHZ (GitHub ID 50111876) wrote the original accepted Lean proof. Preserve related prior work and Mathlib contributors’ credit. Replay earns zero new score.",
+      "motivation": "The two excluded exponents, together with the paper's positive construction, give the sharp starting exponent for strongly pseudoperfect numbers with odd part 15.",
+      "statement": "Neither 15 nor 30 has a set of distinct positive divisors invariant under d ↦ n/d whose elements sum to 2n. Both exclusions allow every complement-invariant divisor set, including sets with either or both endpoints absent."
+    },
+    "zh": {
+      "contribution": "在论文仓库的 CI 中原样重放此前已接受的六行证明。该证明对两个整数的正因子全集的所有子集验证不存在满足条件的集合。保留原始证明、验收凭据和贡献署名。",
+      "credit": "书面排除结论由 Haobo Ma 和 Wenlin Zhang 给出；定义与问题源自 Tim McCormack 和 Joshua Zelinsky。原 Lean 证明作者为 AlyciaBHZ（GitHub ID 50111876）。保留相关先前工作及 Mathlib 贡献者的署名。本次 CI 重放不产生新积分。",
+      "motivation": "这两个排除结论与论文中的正例构造合起来，确定了奇数部分为 15 的强伪完全数的最小指数。",
+      "statement": "对 n=15 和 n=30 分别而言，不存在一个在 d ↦ n/d 下封闭、且元素之和为 2n 的正因子集合。两种情形均无端点成员条件。"
+    }
+  },
+  "repository": "mathesis-papers/mccormack-zelinsky-2023-question-38",
+  "request": null,
+  "review_scope": {
+    "boundary_cases": "For n=15 all divisor sets have total at most 24, strictly below 30. For n=30 all divisors sum to 72. The omitted set must be a union of the complement orbits (1,30), (2,15), (3,10), (5,6). Their sums are 31, 17, 13, 11. An omitted sum of 12 is impossible because no single orbit sums to 12 and any two sum to at least 24. The empty set has sum zero at both inputs. The full set has sum 24 or 72, respectively. All possibilities, including any selection of an endpoint pair, are within the quantifier. For a=2 the n=60 witness {1,3,4,5,12,15,20,60} is complement-invariant and has sum 120. This separately checks the first positive boundary of the paper theorem. The helper can hold at n=0 via the empty set. The source defines the property for positive integers and the fixed input clause uses only 15 and 30.",
+    "correspondence": {
+      "conclusion": "The conjunction excludes every complement-invariant divisor subset of 15 with sum 30 and every such subset of 30 with sum 60. It covers the two excluded exponents a=0 and a=1 in the sharp-start clause.",
+      "correspondence": "The independent paper-binding audit approved the unchanged endpoint-free source exclusions and historical proof. The v2 manuscript defines the ordinary property separately from its endpoint-containing extreme variant, and gives the complete finite proof of both exclusions. The original proof identity and original accepted checker evidence are retained in the source packet. The legacy registry reviewer label Mathesis is preserved as historical metadata and does not identify an individual independent reviewer.",
+      "definitions": "Membership in n.divisors.powerset gives exactly every set of distinct positive divisors, including the empty and full sets. For each d in n.divisors, d is positive, n/d is exact integer division and is again a divisor. The reciprocal map is an involution on this domain. Invariance is precisely the membership biconditional. The sum is over the selected divisors, with equality at the exact integer 2n. The target separately negates existence for both fixed inputs. The source separates ordinary strong pseudoperfection from the witness containing both 1 and n. The Lean target covers all complement-invariant divisor sets.",
+      "hypotheses": "The quantifier ranges over all sets of distinct positive divisors of each of the fixed positive inputs 15 and 30. There is no endpoint-membership condition, witness-existence assumption, or additional hypothesis. Both exclusions are required.",
+      "reviewer": "host:thread:01a1422f-3b77-7ce0-852a-f47535527091:operation:/root/paper_positive_binding_audit",
+      "scope": "Theorem 1, exclusions at 15 and 30, with the source definition of ordinary strong pseudoperfection. Its larger positive-family assertion, endpoint-containing constructions and carry-graph work are separate mathematics. Original author and proof attribution follow the source packet; the replay is a no-credit engineering exercise.",
+      "source_statement": "Neither 15 nor 30 has a set of distinct positive divisors invariant under d ↦ n/d whose elements sum to 2n. Both exclusions allow every complement-invariant divisor set, including sets with either or both endpoints absent."
+    },
+    "dependencies": "Mathlib's Nat.divisors and Finset.powerset give the finite sets, with ordinary natural integer division on each positive divisor. The original proof uses the finite complete powerset procedure under Lean 4.35 and the pinned Mathlib revision. Its original CI 46197300385 accepted it using both Lean kernel and NanoDa, with no Trureturing dependency.",
+    "domains": "For each fixed positive natural n in {15,30}, n.divisors is the finite set of all positive divisors of n.",
+    "nonvacuity": "Each input is positive, so its divisor domain is genuine and all subsets are allowed. For 15, even the full divisor sum is 24<30. For 30, a sum-60 witness would require omitted complementary pairs of sum 12, which is impossible for orbit sums 31,17,13,11. Independent finite readback enumerated all 16 and 256 subsets respectively. The directly adjacent positive n=60 case has witness {1,3,4,5,12,15,20,60}, sum 120.",
+    "preparer": "host:thread:01a1422f-3b77-7ce0-852a-f47535527091:operation:/root/paper_positive_source",
+    "reviewer": "host:thread:01a1422f-3b77-7ce0-852a-f47535527091:operation:/root/paper_positive_binding_audit",
+    "source_sha256": "26d7e38ac826aba8771c66b7c38cb28ead27c23152a3a3f5068afab8284c6727",
+    "target_digest": "9fb6cfd2d7a1f940fa84df361bebb6bb39e05587845a255a99d66f71afea3a72"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "v2, Theorem 1 (thm:main), exclusions at 15 and 30, lines 69–73 and 117–122; definition lines 48–55",
+    "path": "versions/v2/manuscript/note.tex",
+    "prior_credit": "The written exclusions are by Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (National University of Singapore and Chrono AI, Singapore). Tim McCormack and Joshua Zelinsky supplied the source definition and Question 38. AlyciaBHZ (GitHub ID 50111876) authored the original exact accepted Lean proof in contribute PR 10 at 55905d6478f771ff9285819c0cabc6e7cee29863. Related prior constructions by A. Wang and Joshua Zelinsky, earlier Lean contributors and Mathlib contributors retain their credit. The paper-route replay is an engineering exercise with zero new score.",
+    "revision": "c3b4b07ecd0106382e153d51e913e87f2b2d9adf",
+    "sha256": "26d7e38ac826aba8771c66b7c38cb28ead27c23152a3a3f5068afab8284c6727"
+  },
+  "source_digest": "26d7e38ac826aba8771c66b7c38cb28ead27c23152a3a3f5068afab8284c6727",
+  "sources": {
+    "note.tex": {
+      "archive_member": "note.tex",
+      "archive_sha256": "32ea0c35efe6f0aecdccaef83dc0098ac67cdd75877210737a0c2dc2d79d5ce9",
+      "doi": "10.5281/zenodo.24579322",
+      "locator": "Complete manuscript v2, Theorem 1 exclusion clause and its definition and written proof",
+      "paper_version": 2,
+      "revision": "c3b4b07ecd0106382e153d51e913e87f2b2d9adf",
+      "sha256": "26d7e38ac826aba8771c66b7c38cb28ead27c23152a3a3f5068afab8284c6727",
+      "url": "https://github.com/mathesis-papers/mccormack-zelinsky-2023-question-38/blob/c3b4b07ecd0106382e153d51e913e87f2b2d9adf/versions/v2/manuscript/note.tex"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Divisors\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- A set of distinct positive divisors, invariant under d ↦ n / d,\nwhose sum is twice n. No endpoint membership is imposed. -/\ndef complementaryDivisorWitness (n : ℕ) : Prop :=\n  ∃ s ∈ n.divisors.powerset,\n    (∀ d ∈ n.divisors, d ∈ s ↔ n / d ∈ s) ∧\n    ∑ d ∈ s, d = 2 * n\n\ndef wishpool_target_prop : Prop :=\n  ¬ complementaryDivisorWitness 15 ∧ ¬ complementaryDivisorWitness 30\n",
+    "state": "preparing",
+    "target_digest": "9fb6cfd2d7a1f940fa84df361bebb6bb39e05587845a255a99d66f71afea3a72"
+  },
+  "target_id": "sharp-start-exclusions"
+}

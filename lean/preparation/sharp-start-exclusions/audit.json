@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=15 all divisor sets have total at most 24, strictly below 30. For n=30 all divisors sum to 72. The omitted set must be a union of the complement orbits (1,30), (2,15), (3,10), (5,6). Their sums are 31, 17, 13, 11. An omitted sum of 12 is impossible because no single orbit sums to 12 and any two sum to at least 24. The empty set has sum zero at both inputs. The full set has sum 24 or 72, respectively. All possibilities, including any selection of an endpoint pair, are within the quantifier. For a=2 the n=60 witness {1,3,4,5,12,15,20,60} is complement-invariant and has sum 120. This separately checks the first positive boundary of the paper theorem. The helper can hold at n=0 via the empty set. The source defines the property for positive integers and the fixed input clause uses only 15 and 30.",
+      "clause": "ordinary-strong-pseudoperfection",
+      "conclusion": "The existence predicate expresses precisely the ordinary, endpoint-free invariant divisor-set property at each of the two positive fixed inputs.",
+      "definitions": "Membership in n.divisors.powerset gives exactly every set of distinct positive divisors, including the empty and full sets. For each d in n.divisors, d is positive, n/d is exact integer division and is again a divisor. The reciprocal map is an involution on this domain. Invariance is precisely the membership biconditional. The sum is over the selected divisors, with equality at the exact integer 2n. The target separately negates existence for both fixed inputs. The source separates ordinary strong pseudoperfection from the witness containing both 1 and n. The Lean target covers all complement-invariant divisor sets.",
+      "dependencies": "Mathlib's Nat.divisors and Finset.powerset give the finite sets, with ordinary natural integer division on each positive divisor. The original proof uses the finite complete powerset procedure under Lean 4.35 and the pinned Mathlib revision. Its original CI 46197300385 accepted it using both Lean kernel and NanoDa, with no Trureturing dependency.",
+      "hypotheses": "The quantifier ranges over all sets of distinct positive divisors of each of the fixed positive inputs 15 and 30. There is no endpoint-membership condition, witness-existence assumption, or additional hypothesis. Both exclusions are required.",
+      "nonvacuity": "Each input is positive, so its divisor domain is genuine and all subsets are allowed. For 15, even the full divisor sum is 24<30. For 30, a sum-60 witness would require omitted complementary pairs of sum 12, which is impossible for orbit sums 31,17,13,11. Independent finite readback enumerated all 16 and 256 subsets respectively. The directly adjacent positive n=60 case has witness {1,3,4,5,12,15,20,60}, sum 120.",
+      "quantifiers": "For each fixed positive natural n in {15,30}, n.divisors is the finite set of all positive divisors of n.",
+      "scope_and_credit": "Theorem 1, exclusions at 15 and 30, with the source definition of ordinary strong pseudoperfection. Its larger positive-family assertion, endpoint-containing constructions and carry-graph work are separate mathematics. Original author and proof attribution follow the source packet; the replay is a no-credit engineering exercise. The written exclusions are by Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (National University of Singapore and Chrono AI, Singapore). Tim McCormack and Joshua Zelinsky supplied the source definition and Question 38. AlyciaBHZ (GitHub ID 50111876) authored the original exact accepted Lean proof in contribute PR 10 at 55905d6478f771ff9285819c0cabc6e7cee29863. Related prior constructions by A. Wang and Joshua Zelinsky, earlier Lean contributors and Mathlib contributors retain their credit. The paper-route replay is an engineering exercise with zero new score.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=15 all divisor sets have total at most 24, strictly below 30. For n=30 all divisors sum to 72. The omitted set must be a union of the complement orbits (1,30), (2,15), (3,10), (5,6). Their sums are 31, 17, 13, 11. An omitted sum of 12 is impossible because no single orbit sums to 12 and any two sum to at least 24. The empty set has sum zero at both inputs. The full set has sum 24 or 72, respectively. All possibilities, including any selection of an endpoint pair, are within the quantifier. For a=2 the n=60 witness {1,3,4,5,12,15,20,60} is complement-invariant and has sum 120. This separately checks the first positive boundary of the paper theorem. The helper can hold at n=0 via the empty set. The source defines the property for positive integers and the fixed input clause uses only 15 and 30.",
+      "clause": "exclusion-15",
+      "conclusion": "For n=15 the full positive divisor sum is 24, below 2n=30, so no such set can reach the exact required sum.",
+      "definitions": "Membership in n.divisors.powerset gives exactly every set of distinct positive divisors, including the empty and full sets. For each d in n.divisors, d is positive, n/d is exact integer division and is again a divisor. The reciprocal map is an involution on this domain. Invariance is precisely the membership biconditional. The sum is over the selected divisors, with equality at the exact integer 2n. The target separately negates existence for both fixed inputs. The source separates ordinary strong pseudoperfection from the witness containing both 1 and n. The Lean target covers all complement-invariant divisor sets.",
+      "dependencies": "Mathlib's Nat.divisors and Finset.powerset give the finite sets, with ordinary natural integer division on each positive divisor. The original proof uses the finite complete powerset procedure under Lean 4.35 and the pinned Mathlib revision. Its original CI 46197300385 accepted it using both Lean kernel and NanoDa, with no Trureturing dependency.",
+      "hypotheses": "The quantifier ranges over all sets of distinct positive divisors of each of the fixed positive inputs 15 and 30. There is no endpoint-membership condition, witness-existence assumption, or additional hypothesis. Both exclusions are required.",
+      "nonvacuity": "Each input is positive, so its divisor domain is genuine and all subsets are allowed. For 15, even the full divisor sum is 24<30. For 30, a sum-60 witness would require omitted complementary pairs of sum 12, which is impossible for orbit sums 31,17,13,11. Independent finite readback enumerated all 16 and 256 subsets respectively. The directly adjacent positive n=60 case has witness {1,3,4,5,12,15,20,60}, sum 120.",
+      "quantifiers": "For each fixed positive natural n in {15,30}, n.divisors is the finite set of all positive divisors of n.",
+      "scope_and_credit": "Theorem 1, exclusions at 15 and 30, with the source definition of ordinary strong pseudoperfection. Its larger positive-family assertion, endpoint-containing constructions and carry-graph work are separate mathematics. Original author and proof attribution follow the source packet; the replay is a no-credit engineering exercise. The written exclusions are by Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (National University of Singapore and Chrono AI, Singapore). Tim McCormack and Joshua Zelinsky supplied the source definition and Question 38. AlyciaBHZ (GitHub ID 50111876) authored the original exact accepted Lean proof in contribute PR 10 at 55905d6478f771ff9285819c0cabc6e7cee29863. Related prior constructions by A. Wang and Joshua Zelinsky, earlier Lean contributors and Mathlib contributors retain their credit. The paper-route replay is an engineering exercise with zero new score.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=15 all divisor sets have total at most 24, strictly below 30. For n=30 all divisors sum to 72. The omitted set must be a union of the complement orbits (1,30), (2,15), (3,10), (5,6). Their sums are 31, 17, 13, 11. An omitted sum of 12 is impossible because no single orbit sums to 12 and any two sum to at least 24. The empty set has sum zero at both inputs. The full set has sum 24 or 72, respectively. All possibilities, including any selection of an endpoint pair, are within the quantifier. For a=2 the n=60 witness {1,3,4,5,12,15,20,60} is complement-invariant and has sum 120. This separately checks the first positive boundary of the paper theorem. The helper can hold at n=0 via the empty set. The source defines the property for positive integers and the fixed input clause uses only 15 and 30.",
+      "clause": "exclusion-30",
+      "conclusion": "For n=30 the full sum is 72 and the complement-pair sums are 31,17,13,11. An omitted sum of exactly 12 is impossible, so a selected sum of 60 is impossible.",
+      "definitions": "Membership in n.divisors.powerset gives exactly every set of distinct positive divisors, including the empty and full sets. For each d in n.divisors, d is positive, n/d is exact integer division and is again a divisor. The reciprocal map is an involution on this domain. Invariance is precisely the membership biconditional. The sum is over the selected divisors, with equality at the exact integer 2n. The target separately negates existence for both fixed inputs. The source separates ordinary strong pseudoperfection from the witness containing both 1 and n. The Lean target covers all complement-invariant divisor sets.",
+      "dependencies": "Mathlib's Nat.divisors and Finset.powerset give the finite sets, with ordinary natural integer division on each positive divisor. The original proof uses the finite complete powerset procedure under Lean 4.35 and the pinned Mathlib revision. Its original CI 46197300385 accepted it using both Lean kernel and NanoDa, with no Trureturing dependency.",
+      "hypotheses": "The quantifier ranges over all sets of distinct positive divisors of each of the fixed positive inputs 15 and 30. There is no endpoint-membership condition, witness-existence assumption, or additional hypothesis. Both exclusions are required.",
+      "nonvacuity": "Each input is positive, so its divisor domain is genuine and all subsets are allowed. For 15, even the full divisor sum is 24<30. For 30, a sum-60 witness would require omitted complementary pairs of sum 12, which is impossible for orbit sums 31,17,13,11. Independent finite readback enumerated all 16 and 256 subsets respectively. The directly adjacent positive n=60 case has witness {1,3,4,5,12,15,20,60}, sum 120.",
+      "quantifiers": "For each fixed positive natural n in {15,30}, n.divisors is the finite set of all positive divisors of n.",
+      "scope_and_credit": "Theorem 1, exclusions at 15 and 30, with the source definition of ordinary strong pseudoperfection. Its larger positive-family assertion, endpoint-containing constructions and carry-graph work are separate mathematics. Original author and proof attribution follow the source packet; the replay is a no-credit engineering exercise. The written exclusions are by Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (National University of Singapore and Chrono AI, Singapore). Tim McCormack and Joshua Zelinsky supplied the source definition and Question 38. AlyciaBHZ (GitHub ID 50111876) authored the original exact accepted Lean proof in contribute PR 10 at 55905d6478f771ff9285819c0cabc6e7cee29863. Related prior constructions by A. Wang and Joshua Zelinsky, earlier Lean contributors and Mathlib contributors retain their credit. The paper-route replay is an engineering exercise with zero new score.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f0ba69641823a1dac82d0b7a330db444b8a59f8a106735335f41a47e324ac875",
+  "provenance": {
+    "historical_proof_run": {
+      "actions_artifact_id": 15284342708,
+      "actions_artifact_sha256": "39ed440799039823ec6e257dca44497086e121347bdf463d4aa31af0cd5c66f1",
+      "conclusion": "success",
+      "created_at": "2026-11-28T22:34:05Z",
+      "event": "pull_request_target",
+      "head_sha": "55905d6478f771ff9285819c0cabc6e7cee29863",
+      "html_url": "https://github.com/mathesis-papers/contribute/actions/runs/46197300385",
+      "id": 46197300385,
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-11-28T22:41:08Z",
+      "workflow_id": 433931581
+    },
+    "operation_kind": "Actual independent host paper-source binding operation, identified by its thread and agent path",
+    "original_legacy_preparation_and_review": {
+      "legacy_review": {
+        "current_registry_review": {
+          "conclusion": "The conjunction rules out such a divisor set for 15 and separately for 30. It does not merely test one selected subset or prove failure of the stronger endpoint-containing property.",
+          "correspondence": "Compared with canonical request #737 and the strongly pseudoperfect definition and Question 38 in McCormack and Zelinsky, arXiv:2312.11661v4, pp. 17–18. The source explicitly distinguishes the ordinary property from the stronger property requiring n in the set. Inspected the versioned HTML definition and question. The registered request supplies the finite exclusions, rather than a theorem asserted in that source. Independent finite enumeration inspected all 16 subsets of the divisors of 15 and all 256 subsets of the divisors of 30, with no witness. A scoped read of the available StrongPseudoperfectDensity and StrongPseudoperfectEulerDensity Lean modules found the general definition and density results, without either explicit finite exclusion. Boundary and non-vacuity audit: the full divisor sum for 15 is 24<30. For 30, the four complement-pair sums are 31,17,13,11, totaling 72; a sum-60 witness would require omitted pairs totaling 12, which is impossible. The empty subset sums to zero, not 2n. Both endpoint-free exclusions were independently checked and already have a kernel/NanoDa-accepted proof.",
+          "definitions": "For each fixed positive natural n, n.divisors is Mathlib’s finset of its positive divisors. Membership in its powerset expresses an arbitrary set of distinct such divisors. The biconditional for every divisor expresses invariance under complementation, and the finite sum is over the selected set. The source definitions are on pp. 5 and 15; pp. 17–18 give Question 38 and the stronger endpoint-containing variant. The reusable helper is interpreted on positive n. At n=0, Mathlib defines n.divisors as empty, so this helper alone is true via the empty set; it is not a general positive-integer predicate at zero.",
+          "hypotheses": "There are no additional hypotheses. The two natural numbers are fixed as 15 and 30, so positivity is automatic. The empty set is permitted by the definition but cannot have sum 2n. Neither 1 nor n is required to belong to the set. Both fixed inputs are positive and nonzero, so the zero convention cannot make either exclusion vacuous. No witness-existence, endpoint-membership or extra pseudoperfectness premise is assumed.",
+          "reviewer": "Mathesis",
+          "scope": "Formalize only the two sharp-start exclusions in shared request #737. This does not prove the positive 60·2^j family or classify all strongly pseudoperfect numbers. Preserve Tim McCormack and Joshua Zelinsky’s credit for the source definition and question, and Mathlib’s authorship for the finite-set and divisor foundations.",
+          "source_statement": "Neither $15$ nor $30$ has a set of distinct positive divisors invariant under $d\\mapsto n/d$ whose sum is $2n$. Both exclusions are required, without an endpoint-membership assumption."
+        },
+        "current_registry_revision": "f43ebcba8f81ff0cae39f2abfff9842e8dd3feda",
+        "evidence": "The statement registration PR exposes the preparer and has zero published review records. The registry supplies an organizational review label.",
+        "named_independent_human_reviewer": null,
+        "original_registry_review": {
+          "conclusion": "The conjunction rules out such a divisor set for 15 and separately for 30. It does not merely test one selected subset or prove failure of the stronger endpoint-containing property.",
+          "correspondence": "Compared with canonical request #737 and the strongly pseudoperfect definition and Question 38 in McCormack and Zelinsky, arXiv:2312.11661v4, pp. 17–18. The source explicitly distinguishes the ordinary property from the stronger property requiring n in the set. Inspected the versioned HTML definition and question. The registered request supplies the finite exclusions, rather than a theorem asserted in that source. Independent finite enumeration inspected all 16 subsets of the divisors of 15 and all 256 subsets of the divisors of 30, with no witness. A scoped read of the available StrongPseudoperfectDensity and StrongPseudoperfectEulerDensity Lean modules found the general definition and density results, without either explicit finite exclusion.",
+          "definitions": "For each fixed positive natural n, n.divisors is Mathlib’s finset of its positive divisors. Membership in its powerset expresses an arbitrary set of distinct such divisors. The biconditional for every divisor expresses invariance under complementation, and the finite sum is over the selected set.",
+          "hypotheses": "There are no additional hypotheses. The two natural numbers are fixed as 15 and 30, so positivity is automatic. The empty set is permitted by the definition but cannot have sum 2n. Neither 1 nor n is required to belong to the set.",
+          "reviewer": "Mathesis",
+          "scope": "Formalize only the two sharp-start exclusions in shared request #737. This does not prove the positive 60·2^j family or classify all strongly pseudoperfect numbers. Preserve Tim McCormack and Joshua Zelinsky’s credit for the source definition and question, and Mathlib’s authorship for the finite-set and divisor foundations.",
+          "source_statement": "Neither $15$ nor $30$ has a set of distinct positive divisors invariant under $d\\mapsto n/d$ whose sum is $2n$. Both exclusions are required, without an endpoint-membership assumption."
+        },
+        "registry_label_as_recorded": "Mathesis"
+      },
+      "legacy_statement_preparer": {
+        "github_id": 50111876,
+        "login": "AlyciaBHZ",
+        "merged_at": "2026-11-28T22:01:18Z",
+        "original_change_revision": "18f40a1cee993eeb1edcf47ba9b6bc56ff54246b",
+        "pr_url": "https://github.com/mathesis-papers/contribute/pull/8"
+      }
+    },
+    "original_paper_source_preparer": "host:thread:01a1422f-3b77-7ce0-852a-f47535527091:operation:/root/paper_positive_source",
+    "original_proof_author": {
+      "authored_at": "2026-11-28T22:33:59Z",
+      "git_author": "AlyciaBHZ",
+      "github_id": 50111876,
+      "login": "AlyciaBHZ",
+      "original_pr": "https://github.com/mathesis-papers/contribute/pull/10",
+      "original_revision": "55905d6478f771ff9285819c0cabc6e7cee29863"
+    },
+    "original_proof_target_digest": "9fb6cfd2d7a1f940fa84df361bebb6bb39e05587845a255a99d66f71afea3a72",
+    "packet_role": "Adapted from the independent paper-binding approval of the exact original target and historical proof, using the immutable source packet facts. Original legacy organizational reviewer label retained.",
+    "source_packet_sha256": "28059decfc1a8cd398ee21bdb519947d463373d73dd5bad2e6698fd3eb877373"
+  },
+  "repository": "mathesis-papers/mccormack-zelinsky-2023-question-38",
+  "request": null,
+  "reviewer_operation": "host:thread:01a1422f-3b77-7ce0-852a-f47535527091:operation:/root/paper_positive_binding_audit",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The actual separate paper-binding audit supports this exact source and legacy target. The complete manuscript's ordinary strongly pseudoperfect definition, the sharp-start clause of Theorem 1 and its written proof account for both excluded exponents a=0 and a=1, corresponding to n=15 and n=30. In the full powersets, endpoint membership is unrestricted, complement closure is exactly the membership biconditional on positive divisors, and the sum condition is precisely 2n. For 15, even the full sum is too small. For 30, omitted complement orbits cannot have sum 12. The adjacent positive n=60 witness demonstrates the sharp boundary. This is the two-exclusion clause alone, and its original verified proof, authorship and receipt are preserved separately in the immutable source packet.",
+  "source_digest": "26d7e38ac826aba8771c66b7c38cb28ead27c23152a3a3f5068afab8284c6727",
+  "target_id": "sharp-start-exclusions"
+}
