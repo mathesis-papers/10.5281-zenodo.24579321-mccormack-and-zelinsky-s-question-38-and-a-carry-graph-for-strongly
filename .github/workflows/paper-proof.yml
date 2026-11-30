@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: 73f2e39795b89b9cda76f108b299a343bf978404
+          ref: c0756f2ae03c49960295600008c8c36f03671006
           path: checker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -68,7 +68,7 @@ jobs:
             fetch --no-tags --filter=blob:none origin "refs/pull/$PR_NUMBER/head"
           test "$(git -C contribution rev-parse FETCH_HEAD)" = "$HEAD_SHA"
           checker_revision=$(git -C checker rev-parse HEAD)
-          test "$checker_revision" = 73f2e39795b89b9cda76f108b299a343bf978404
+          test "$checker_revision" = c0756f2ae03c49960295600008c8c36f03671006
           checker/sdk/proof-harness/target/release/mathesis-proof-harness paper-plan \
             contribution "$GITHUB_EVENT_PATH" "$checker_revision" "$RUNNER_TEMP/plan.json"
           echo "maintenance=$(jq -r .maintenance "$RUNNER_TEMP/plan.json")" >> "$GITHUB_OUTPUT"
@@ -89,6 +89,7 @@ jobs:
           echo "key=paper-proof-foundation-linux-amd64-$key" >> "$GITHUB_OUTPUT"
       - name: Restore only an exact trusted foundation cache
         id: cache
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: ${{ runner.temp }}/proof-environment.tar
