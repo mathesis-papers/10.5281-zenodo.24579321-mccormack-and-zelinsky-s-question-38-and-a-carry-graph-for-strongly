@@ -1,0 +1,12 @@
+{
+  "schema": "mathesis.paper-targets.v1",
+  "repository": "mathesis-papers/mccormack-zelinsky-2023-question-38",
+  "branch": "main",
+  "harness_revision": "73f2e39795b89b9cda76f108b299a343bf978404",
+  "auto_merge": false,
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "targets": {}
+}
