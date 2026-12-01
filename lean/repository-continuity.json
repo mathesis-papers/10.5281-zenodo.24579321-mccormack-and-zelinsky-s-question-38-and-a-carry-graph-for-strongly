@@ -1,0 +1,10 @@
+{
+  "schema": "mathesis.paper-repository-continuity.v1",
+  "provider": "github.com",
+  "repository_id": 1474307536,
+  "origin_repository": "mathesis-papers/mccormack-zelinsky-2023-question-38",
+  "current_repository": "mathesis-papers/10.5281-zenodo.24579321-mccormack-and-zelinsky-s-question-38-and-a-carry-graph-for-strongly",
+  "anchor_revision": "a9426aa897e55f0b02dcfc87f8045d66598d4b2b",
+  "anchor_registry_sha256": "7e13ee8f65175e3145da2f75341e3441f35919781df6774115adcdab89b4087f",
+  "owner_pull_request": 8
+}
